@@ -1,28 +1,7 @@
-# 20-Month Chit Manager PWA
+# 20-Month Chit Manager PWA — PIN prompt update
 
-## Included
-- Admin PIN gate on the device
-- 20-member register (editable)
-- 20-month auction schedule and highest-discount recording
-- Winner payout and dividend estimates
-- Month-wise collection tracking
-- CSV exports and full JSON backup
-- Installable PWA shell and offline caching
+The PIN fields now use numeric text input with visual masking and autocomplete disabled to reduce Chrome password-manager save prompts. This is a browser UX workaround; Chrome may still display its own prompts depending on device settings.
 
-## Run locally
-Open `index.html` in a modern browser. For PWA installation and service-worker offline support, serve this folder over HTTPS or localhost.
+Deploy all files to the root of the existing GitHub Pages repository, replacing the old files. Keep `index.html`, `manifest.json`, and `sw.js` together. Then open the GitHub Pages URL in Chrome and refresh. If an old cached page remains, clear the site's cache or unregister its service worker, then reload.
 
-## Publish
-Upload all files to any static HTTPS host (for example, your own web hosting). Open the hosted URL on Android Chrome and choose **Install app** / **Add to Home screen**.
-
-## Important limitations
-This is a single-device, local-storage prototype. The PIN is a convenience lock, not strong security. Data is not synced to a server and can be lost if browser data is cleared. Export JSON backups regularly. For multi-device access, encrypted server storage, secure authentication, roles, audit logs and verified payment integration, a backend is required.
-
-The calculator uses:
-- Base instalment = chit value / member count
-- Indicative foreman commission = chit value × configured commission %
-- Indicative dividend/member = max(0, discount − commission) / member count
-- Indicative winner payout = chit value − discount
-- Indicative net payable = base instalment − dividend
-
-These are configurable planning estimates, not legal advice or a substitute for the registered chit agreement. Verify Telangana registration, auction procedure, commission, security and disclosures with the competent authority / qualified professional before operating a real chit.
+This remains a local-device prototype. The PIN is not strong authentication and the data is stored in browser local storage. Do not use it for real chit financial records until cloud authentication, database access policies, backups and legal compliance are implemented.
